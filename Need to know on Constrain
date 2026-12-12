@@ -1,0 +1,27 @@
+
+
+
+CREATE TABLE Sample
+(
+    ID INT CONSTRAINT Pm PRIMARY KEY,
+    Name VARCHAR(100) NOT NULL,
+    Phone VARCHAR(10) UNIQUE,
+    Alive VARCHAR(10) DEFAULT ('Yes'),
+    Recorded_on DATETIME2 DEFAULT (CURRENT_TIMESTAMP),
+    Salary INT,
+    Bonus INT,
+    Total_salary AS (Salary + Bonus),
+      );
+
+
+insert into sample(id,name,phone,Salary,Bonus) values(100,'Karthi',7418799147,10000,4000);
+
+
+Create table sample2 (
+Other_ID int 
+constraint f foreign key  references sample(ID)
+);
+
+Drop table sample2;
+
+Drop table Sample;
